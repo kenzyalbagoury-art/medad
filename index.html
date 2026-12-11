@@ -2382,10 +2382,9 @@
     }
 
     function toggleLang() {
-      const isAr = document.documentElement.lang === 'ar';
-      document.documentElement.lang = isAr ? 'en' : 'ar';
-      document.documentElement.dir = isAr ? 'ltr' : 'rtl';
-      document.getElementById('langLabel').textContent = isAr ? 'العربية' : 'English';
+      if (window.__medadSetLang) {
+        window.__medadSetLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+      }
     }
 
     function handleRegister(e) {
@@ -2659,6 +2658,229 @@
       }
     }
   </script>
+<script>
+/* ===== Medad language switch (Arabic <-> English) ===== */
+(function () {
+  var EN = {
+    'دوس على القطة 🐱': 'Tap the cat 🐱',
+    'جامعة العبور للعلوم والتكنولوجيا (OUST)': 'October University (OUST)',
+    'جامعة العبور للعلوم والتكنولوجيا': 'October University for Sciences & Technology',
+    'مداد | Medad - منصة الحلول الذكية لطلاب الجامعات': 'Medad | Smart Solutions Platform for University Students',
+    'Medad | مداد': 'Medad',
+    'مداد | Medad': 'Medad',
+    'منصة الحلول الذكية لطلاب الجامعات': 'Smart solutions platform for university students',
+    'نهاري': 'Day', 'ليلي': 'Night',
+    'الوضع النهاري / الليلي': 'Day / Night mode',
+    'رجوع': 'Back',
+    'تسجيل الدخول': 'Log in',
+    'اختر جامعتك للمتابعة': 'Choose your university to continue',
+    'الجامعة': 'University',
+    'الخطوة 1 من 2: اختيار الجامعة': 'Step 1 of 2: Choose university',
+    'متابعة لتسجيل الدخول': 'Continue to log in',
+    'أو الدخول عبر البريد الجامعي الموحد': 'Or sign in with your university email',
+    'تغيير': 'Change',
+    'الخطوة 2 من 2: بيانات الدخول': 'Step 2 of 2: Login details',
+    'حساب جديد': 'New account',
+    'كود الطالب': 'Student code',
+    'كلمة المرور': 'Password',
+    'تذكرني': 'Remember me',
+    'نسيت كلمة المرور؟': 'Forgot password?',
+    '— مسؤول النظام —': '— System admin —',
+    'دخول مسؤول النظام (Admin)': 'System admin login (Admin)',
+    'العودة لاختيار الجامعة': 'Back to university selection',
+    'إنشاء حساب طالب جديد': 'Create a new student account',
+    'الاسم الكامل (بالإنجليزية فقط)': 'Full name (English only)',
+    'كود الطالب الجامعي (أرقام فقط - لا يتكرر)': 'University student code (numbers only - must be unique)',
+    'الإيميل الجامعي (.eg)': 'University email (.eg)',
+    'بريد الاستعادة (Gmail)': 'Recovery email (Gmail)',
+    'رقم الهاتف': 'Phone number',
+    'تسجيل الحساب': 'Create account',
+    'لديك حساب بالفعل؟ تسجيل الدخول': 'Already have an account? Log in',
+    'استعادة كلمة المرور': 'Reset password',
+    'أدخل بريد الاستعادة (Gmail) المسجل لإرسال كود التحقق': 'Enter your registered recovery email (Gmail) to receive a verification code',
+    'إرسال الكود للإيميل': 'Send code to email',
+    'أدخل الكود المرسل لبريدك': 'Enter the code sent to your email',
+    'كلمة المرور الجديدة': 'New password',
+    'حفظ كلمة المرور': 'Save password',
+    'العودة لتسجيل الدخول': 'Back to log in',
+    'اسم المستخدم': 'Username',
+    'دخول الإدارة': 'Admin login',
+    'العودة لدخول الطلاب': 'Back to student login',
+    'تسجيل الخروج': 'Log out',
+    'مرحباً بك.': 'Welcome.',
+    'طالب OUST': 'OUST Student',
+    'مسؤول النظام (Admin)': 'System admin (Admin)',
+    'مسؤول النظام': 'System admin',
+    'البيانات الشخصية للطالب': 'Student personal data',
+    'البيانات الشخصية': 'Personal data',
+    'بوابة مداد للخدمات الطلابية': 'Medad Student Services Portal',
+    '- جامعة العبور للعلوم والتكنولوجيا (OUST)': '- October University for Sciences & Technology (OUST)',
+    'مع مداد.. دراستك أسهل': 'With Medad.. your studies are easier',
+    'نشط': 'Active',
+    'الفعاليات (Events)': 'Events',
+    'عرض ومتابعة الأنشطة والفعاليات': 'View and follow activities and events',
+    'قريباً': 'Coming soon',
+    'الجيم الرياضي (GYM)': 'Sports Gym (GYM)',
+    'صالة الألعاب الرياضية والأنشطة': 'Gym and sports activities',
+    'المكتبة الرقمية للطلاب': 'Student digital library',
+    'المكتبة الرقمية': 'Digital library',
+    'بيانات الطالب والتظلمات': 'Student data & grievances',
+    'التسجيل الأكاديمي': 'Academic registration',
+    'النتائج الدراسية of Grades': 'Academic results & grades',
+    'النتائج الدراسية': 'Academic results',
+    'الجداول': 'Schedules',
+    'الحضور والغياب': 'Attendance',
+    'الاختبارات العلوم الإلكترونية': 'Electronic exams',
+    'الاختبارات الإلكترونية': 'Electronic exams',
+    'تغيير الصورة الشخصية': 'Change profile picture',
+    'الاسم الكامل': 'Full name',
+    'كود الطالب (ثابت)': 'Student code (fixed)',
+    'كلمة المرور القديمة (للتغيير)': 'Old password (to change)',
+    'حفظ التعديلات': 'Save changes',
+    'إغلاق': 'Close',
+    'أدخل كود الطالب (أرقام فقط)': 'Enter student code (numbers only)',
+    'أدخل كلمة المرور': 'Enter password',
+    'اكتب كلمة المرور القديمة': 'Enter old password',
+    'اكتب كلمة المرور الجديدة': 'Enter new password',
+    'يرجى كتابة الاسم باللغة الإنجليزية فقط.': 'Please write the name in English only.',
+    'كود الطالب يجب أن يتكون من أرقام فقط.': 'The student code must contain numbers only.',
+    'يجب أن ينتهي الإيميل الجامعي بـ .eg': 'The university email must end with .eg',
+    'يرجى إدخال بريد Gmail صحيح للاستعادة.': 'Please enter a valid Gmail address for recovery.',
+    'كود الطالب هذا مسجل بالفعل! لا يمكن التسجيل بنفس الكود مرتين.': 'This student code is already registered! You cannot register the same code twice.',
+    'تم إنشاء الحساب بنجاح وتفعيل الملء التلقائي!': 'Account created successfully and autofill enabled!',
+    'كود الطالب أو كلمة المرور غير صحيحة.': 'Incorrect student code or password.',
+    'بيانات مسؤول النظام غير صحيحة.': 'Incorrect system admin credentials.',
+    'هذه الخدمة مغلقة حالياً وستتوفر في التحديث القادم.': 'This service is currently closed and will be available in the next update.',
+    'بريد الاستعادة (Gmail) غير مسجل في النظام.': 'The recovery email (Gmail) is not registered in the system.',
+    'جاري الإرسال...': 'Sending...',
+    'تم إرسال كود التحقق إلى بريدك Gmail بنجاح!': 'The verification code was sent to your Gmail successfully!',
+    'كود التحقق الخاص بحسابك هو: ': 'Your account verification code is: ',
+    '(تم عرضه مباشرة لأن التطبيق يعمل من ملف محلي على الجهاز).': '(Shown directly because the app is running from a local file on this device).',
+    '(تم عرضه مباشرة لأن التطبيق يعمل من ملف محلي على الجهاز)': '(Shown directly because the app is running from a local file on this device)',
+    'كود التحقق غير صحيح.': 'The verification code is incorrect.',
+    'يرجى إدخال كلمة مرور لا تقل عن 4 أحرف.': 'Please enter a password of at least 4 characters.',
+    'تم تحديث كلمة المرور بنجاح!': 'Password updated successfully!',
+    'أنت مسجل حالياً بصلاحية الإدارة.': 'You are currently logged in with admin privileges.',
+    'كلمة المرور القديمة غير صحيحة!': 'The old password is incorrect!',
+    'كلمة المرور الجديدة يجب أن لا تقل عن 4 أحرف.': 'The new password must be at least 4 characters.',
+    'تم حفظ التعديلات بنجاح.': 'Changes saved successfully.',
+    'تم رفض الوصول: وضع Super Admin مقفل على هاتف المطور الأساسي فقط.': 'Access denied: Super Admin mode is locked to the main developer\u2019s phone only.',
+    'أدخل مفتاح المطور السري (Super Admin):': 'Enter the secret developer key (Super Admin):',
+    'مفتاح المطور غير صحيح.': 'The developer key is incorrect.'
+  };
+  var KEYS = Object.keys(EN).sort(function (a, b) { return b.length - a.length; });
+  var AR = /[\u0600-\u06FF]/;
+  var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  var lang = 'ar';
+  var textOrig = new WeakMap();
+  var attrOrig = new WeakMap();
+  var observer = null;
+
+  function tr(s) {
+    var t = s.trim();
+    if (!t) return s;
+    if (Object.prototype.hasOwnProperty.call(EN, t)) return s.replace(t, EN[t]);
+    var out = s;
+    for (var i = 0; i < KEYS.length; i++) {
+      if (out.indexOf(KEYS[i]) !== -1) out = out.split(KEYS[i]).join(EN[KEYS[i]]);
+    }
+    return out;
+  }
+  function skipNode(n) {
+    var el = n.nodeType === 1 ? n : n.parentElement;
+    if (!el) return true;
+    return !!(el.closest('script,style') || el.closest('[onclick="toggleLang()"]'));
+  }
+  function fixText(n) {
+    if (skipNode(n) || !AR.test(n.nodeValue)) return;
+    textOrig.set(n, n.nodeValue);
+    n.nodeValue = tr(n.nodeValue);
+  }
+  function fixAttrs(el) {
+    if (el.closest && el.closest('[onclick="toggleLang()"]')) return;
+    var saved = attrOrig.get(el);
+    ATTRS.forEach(function (a) {
+      var v = el.getAttribute(a);
+      if (v && AR.test(v)) {
+        if (!saved) { saved = {}; attrOrig.set(el, saved); }
+        saved[a] = v;
+        el.setAttribute(a, tr(v));
+      }
+    });
+  }
+  function fixTree(root) {
+    if (root.nodeType === 3) { fixText(root); return; }
+    if (root.nodeType !== 1) return;
+    fixAttrs(root);
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = w.nextNode())) { if (n.nodeType === 3) fixText(n); else fixAttrs(n); }
+  }
+  function restoreAll() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, null);
+    var n;
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 3) {
+        if (textOrig.has(n)) { n.nodeValue = textOrig.get(n); textOrig.delete(n); }
+      } else if (attrOrig.has(n)) {
+        var s = attrOrig.get(n);
+        Object.keys(s).forEach(function (a) { n.setAttribute(a, s[a]); });
+        attrOrig.delete(n);
+      }
+    }
+  }
+  function startObserver() {
+    if (!observer) {
+      observer = new MutationObserver(function (muts) {
+        if (lang !== 'en') return;
+        observer.disconnect();
+        muts.forEach(function (m) {
+          if (m.type === 'childList') m.addedNodes.forEach(fixTree);
+          else if (m.type === 'characterData') fixText(m.target);
+        });
+        observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+      });
+    }
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  function updateButtons() {
+    document.querySelectorAll('[onclick="toggleLang()"] span').forEach(function (s) {
+      s.textContent = lang === 'en' ? '\u0627\u0644\u0639\u0631\u0628\u064A\u0629' : 'English';
+    });
+  }
+  function setLang(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === 'ar' ? 'rtl' : 'ltr';
+    if (observer) observer.disconnect();
+    if (l === 'en') {
+      window.__medadTitleAr = window.__medadTitleAr || document.title;
+      document.title = tr(window.__medadTitleAr);
+      fixTree(document.body);
+      startObserver();
+    } else {
+      if (window.__medadTitleAr) document.title = window.__medadTitleAr;
+      restoreAll();
+    }
+    updateButtons();
+    try { localStorage.setItem('medad_lang', l); } catch (e) {}
+  }
+  window.__medadSetLang = setLang;
+
+  var _alert = window.alert.bind(window);
+  var _prompt = window.prompt.bind(window);
+  window.alert = function (m) { _alert(lang === 'en' ? tr(String(m)) : m); };
+  window.prompt = function (m, d) { return _prompt(lang === 'en' ? tr(String(m)) : m, d); };
+
+  function init() {
+    var saved = null;
+    try { saved = localStorage.getItem('medad_lang'); } catch (e) {}
+    if (saved === 'en') setLang('en');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 </html>
 
