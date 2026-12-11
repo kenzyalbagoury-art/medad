@@ -323,3 +323,83 @@ input:checked + .slider:before { transform: translateX(18px); }
   .cyber-frame, .bento-grid-2col, .admin-mid-grid, .kpi-row-3, .horizontal-events-grid { grid-template-columns: 1fr; }
   .nav-links { display: none; }
 }
+
+/* ==========================================================================
+   MOBILE DIMENSION FIXES (sizes only) — Game Zone / Events
+   ========================================================================== */
+html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+
+/* 1fr = minmax(auto,1fr) lets wide children stretch the track; minmax(0,1fr) stops that */
+@media (max-width: 1050px) {
+  .cyber-frame, .bento-grid-2col, .admin-mid-grid, .kpi-row-3, .horizontal-events-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cyber-frame > *, .cyber-main, .cyber-main > *, .bento-grid-2col > *, .admin-mid-grid > *, .kpi-row-3 > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .cyber-sidebar { border-right: none; border-bottom: 1px solid rgba(56, 189, 248, 0.22); }
+  .cyber-menu { flex-direction: row; flex-wrap: nowrap; gap: 6px; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+  .cyber-menu > * { flex-shrink: 0; white-space: nowrap; }
+  .c-menu-item.sub { padding-left: 13px; }
+  .c-menu-sep { width: 1px; height: auto; margin: 0 4px; }
+  .cyber-logo { padding-bottom: 8px; margin-bottom: 8px; }
+  .sidebar-promo-box { display: none; }
+}
+
+@media (max-width: 768px) {
+  .cyber-shell { padding: 8px; }
+  .cyber-frame { border-radius: 16px; min-height: calc(100vh - 16px); }
+  .cyber-main { padding: 14px 12px 90px; gap: 14px; }   /* bottom space for the floating back button */
+  .cyber-topbar { flex-wrap: wrap; gap: 10px; }
+  .cyber-topbar h2 { font-size: 1.15rem; }
+  .cyber-profile-bar { flex-wrap: wrap; gap: 8px; }
+
+  .gamezone-banner { padding: 14px 12px; gap: 8px; }
+  .gz-controller-icon, .gz-trophy-icon { font-size: 2rem; }
+  .gz-center h1 { font-size: 1.3rem; }
+  .gz-sub-line span { width: 24px; }
+
+  .cyber-card { padding: 12px; }
+  .cc-head { flex-wrap: wrap; gap: 6px; }
+  .cc-head h3 { font-size: 0.92rem; flex-wrap: wrap; }
+
+  .progress-split { flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .hex-badges-row { flex-wrap: wrap; gap: 8px; }
+  .hex-badge-item { flex: 1 1 28%; min-width: 70px; }
+  .hex-shield { width: 56px; height: 60px; font-size: 1.25rem; }
+
+  .daily-challenge-box { flex-wrap: wrap; }
+  .dc-icon { flex-shrink: 0; }
+  .dc-info { flex: 1 1 140px; min-width: 0; }
+  .dc-action { flex-direction: row; align-items: center; flex-wrap: wrap; width: 100%; justify-content: space-between; }
+
+  .mission-row, .mini-lb-row { flex-wrap: wrap; min-width: 0; }
+  .mission-row > *, .mini-lb-row > * { min-width: 0; overflow-wrap: anywhere; }
+
+  .mystery-card { flex-wrap: wrap; justify-content: center; text-align: center; }
+
+  /* Events pages */
+  .events-catalog-grid, .certs-grid, .badges-catalog-grid { grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); }
+  .catalog-card img { height: 140px; }
+  .toolbar-card { padding: 10px 12px; }
+  .filter-pills { flex-wrap: wrap; }
+  .page-body { padding: 16px 12px 90px; }
+  .featured-admin-event img { width: 80px; height: 74px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  .calendar-weekdays, .calendar-days-grid { gap: 3px; }
+  .cal-day { min-height: 54px; padding: 3px; }
+  .cal-ev-pill { font-size: 0.6rem; }
+
+  /* wide tables scroll inside themselves, not the page */
+  .card-panel, .calendar-wrapper { padding: 12px; overflow-x: auto; }
+  .oust-table th, .oust-table td { padding: 8px; font-size: 0.8rem; }
+
+  .modal-card { padding: 16px; max-height: 88vh; }
+  .toast { left: 12px; right: 12px; bottom: 80px; }
+}
+
+@media (max-width: 400px) {
+  .gz-center h1 { font-size: 1.1rem; }
+  .hex-badge-item { flex-basis: 40%; }
+}
